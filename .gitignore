@@ -1,0 +1,21 @@
+# dependencies
+frontend/node_modules/
+
+# build output
+frontend/dist/
+
+# generated CSV files
+generated/*.csv
+
+# env
+.env
+
+*.log
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.venv-lt/
+.venv-worker/

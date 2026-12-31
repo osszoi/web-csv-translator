@@ -1,0 +1,38 @@
+.email-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.email-input {
+  margin-top: 24px;
+  height: 52px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 0 16px;
+  font-size: 16px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+  width: 100%;
+}
+
+.email-input:focus {
+  border-color: var(--accent);
+}
+
+.email-input:disabled {
+  background: #f9fafb;
+  color: var(--text-muted);
+}
+
+.email-error {
+  color: #ef4444;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.email-footer {
+  margin-top: 12px;
+  border-top: none;
+  padding: 8px 0 0;
+}

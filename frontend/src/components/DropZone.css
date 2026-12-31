@@ -1,0 +1,107 @@
+.landing {
+  min-height: 100vh;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(99, 102, 241, 0.18), transparent),
+    radial-gradient(ellipse 40% 30% at 80% 80%, rgba(139, 92, 246, 0.08), transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  gap: 12px;
+}
+
+.landing-brand {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.landing-title {
+  color: #ffffff;
+  font-size: clamp(32px, 5.5vw, 56px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  text-align: center;
+  line-height: 1.08;
+}
+
+.landing-subtitle {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.dropzone-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 460px;
+  padding: 52px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: center;
+  outline: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.dropzone-card:hover,
+.dropzone-card:focus-visible,
+.dropzone-card.dragging {
+  background: rgba(99, 102, 241, 0.07);
+  border-color: rgba(99, 102, 241, 0.45);
+}
+
+.landing.dragging {
+  background-image:
+    radial-gradient(ellipse 100% 100% at 50% 50%, rgba(99, 102, 241, 0.12), transparent);
+}
+
+.dropzone-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(99, 102, 241, 0.12);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.dropzone-main {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.dropzone-sub {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 14px;
+}
+
+.browse-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dropzone-hint {
+  color: rgba(255, 255, 255, 0.18);
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.dropzone-error {
+  color: #f87171;
+  font-size: 14px;
+  margin-top: 4px;
+}

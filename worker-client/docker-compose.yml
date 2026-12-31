@@ -1,0 +1,30 @@
+services:
+  libretranslate:
+    image: libretranslate/libretranslate:latest
+    environment:
+      - LT_REQ_LIMIT=0
+      - LT_LOAD_ONLY=${LT_LOAD_ONLY:-}
+      - LT_WORKERS=${LT_WORKERS:-4}
+      - LT_THREADS=${LT_THREADS:-4}
+    entrypoint: ["/bin/sh", "-c", "[ -z \"$LT_LOAD_ONLY\" ] && unset LT_LOAD_ONLY; exec ./scripts/entrypoint.sh"]
+    healthcheck:
+      test: ['CMD-SHELL', 'python3 -c "import urllib.request; urllib.request.urlopen(\"http://localhost:5000/languages\")" || exit 1']
+      interval: 10s
+      timeout: 5s
+      retries: 100
+      start_period: 120s
+
+  worker:
+    build: .
+    environment:
+      - SERVER_URL=${SERVER_URL}
+      - WORKER_NAME=${WORKER_NAME:-}
+      - WORKER_TOKEN=${WORKER_TOKEN}
+      - LIBRETRANSLATE_URL=http://libretranslate:5000
+      - LT_CONCURRENCY=${LT_CONCURRENCY:-16}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      libretranslate:
+        condition: service_healthy
+    restart: unless-stopped

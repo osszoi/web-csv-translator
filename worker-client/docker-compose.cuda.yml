@@ -1,0 +1,13 @@
+services:
+  libretranslate:
+    image: libretranslate/libretranslate:latest-cuda
+    entrypoint: ["/bin/sh", "-c", "[ -z \"$LT_LOAD_ONLY\" ] && unset LT_LOAD_ONLY; exec libretranslate --host '*'"]
+    environment:
+      - ARGOS_DEVICE_TYPE=auto
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

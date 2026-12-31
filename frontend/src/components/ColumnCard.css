@@ -1,0 +1,139 @@
+.col-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+  outline: none;
+  background: white;
+}
+
+.col-card:hover {
+  border-color: #d1d5db;
+  background: #fafafa;
+}
+
+.col-card--on {
+  border-color: rgba(99, 102, 241, 0.35);
+  background: #f5f3ff;
+}
+
+.col-card--on:hover {
+  border-color: rgba(99, 102, 241, 0.55);
+  background: #ede9fe;
+}
+
+.col-card--excluded {
+  opacity: 0.55;
+  background: #fff5f5;
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.col-card--excluded .col-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.col-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.col-card-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.col-key-tag {
+  font-size: 11px;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  color: var(--text-muted);
+  background: #f3f4f6;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 7px;
+}
+
+.col-card--excluded .col-key-tag {
+  text-decoration: line-through;
+}
+
+.col-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 5px;
+  padding: 2px 7px;
+}
+
+.col-badge--suggested {
+  color: #4f46e5;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+}
+
+.col-badge--excluded {
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.col-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.col-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* ── toggle pill ── */
+
+.toggle-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.toggle-btn--on {
+  background: var(--accent);
+}
+
+.toggle-btn--off {
+  background: #d1d5db;
+}
+
+.toggle-btn::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: left 0.2s;
+}
+
+.toggle-btn--on::after {
+  left: 21px;
+}
+
+.toggle-btn--off::after {
+  left: 3px;
+}
